@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Usare l&#x27;IA con metodo · CELLILAB</title>
+<meta name="description" content="Il metodo SBAR applicato ai prompt, sei regole d&#x27;uso sicuro dell&#x27;intelligenza artificiale per infermieri e come creare flussi di lavoro riusabili.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0F2E42;--bg2:#143a52;--acc:#84e8d8;--amb:#f4b85a;--soft:#bcd5de;--rule:rgba(188,213,222,.32);--fg:#ffffff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%;overflow-wrap:break-word}
+.wrap{max-width:46rem;margin:0 auto;padding:0 max(18px,env(safe-area-inset-right)) 0 max(18px,env(safe-area-inset-left))}
+.top{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:18px 0 0}
+.top a{color:var(--soft);font-size:14px;text-decoration:none;letter-spacing:.04em}
+.top a:hover,.top a[aria-current]{color:var(--acc)}
+.top .brand{font:700 20px/1 "Barlow Condensed",Inter,sans-serif;letter-spacing:.1em;color:#fff;margin-right:auto}
+header.hero{padding:30px 0 26px;border-bottom:1px solid var(--rule)}
+.kick{font:700 13px/1.3 "Barlow Condensed",Inter,sans-serif;letter-spacing:.14em;color:var(--acc);text-transform:uppercase}
+h1{font:700 clamp(40px,10vw,60px)/1 "Barlow Condensed",Inter,sans-serif;text-transform:uppercase;margin:14px 0 14px;letter-spacing:.02em;text-wrap:balance}
+.lead{color:var(--soft);font-size:18px;margin:0 0 6px;max-width:38rem}
+section{padding:30px 0 8px;border-top:1px solid var(--rule)}
+header.hero+section{border-top:0}
+h2{font:700 clamp(28px,6.5vw,36px)/1.08 "Barlow Condensed",Inter,sans-serif;text-transform:uppercase;margin:6px 0 16px;letter-spacing:.01em;text-wrap:balance}
+h2 .n{color:var(--amb)}
+h3{font:700 19px/1.25 "Barlow Condensed",Inter,sans-serif;color:var(--acc);letter-spacing:.08em;text-transform:uppercase;margin:22px 0 8px}
+p{margin:0 0 14px} b{font-weight:600}
+ul,ol{padding-left:1.2em;margin:0 0 16px} li{margin:0 0 8px}
+a{color:var(--acc)}
+.cards.c2{grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:14px;margin:0 0 18px}
+a.card{display:block;text-decoration:none;color:var(--fg);border:1px solid var(--rule);border-radius:10px;padding:20px 18px;transition:border-color .2s;min-width:0}
+a.card:hover{border-color:var(--acc)}
+a.card b{display:block;font:700 23px/1.1 "Barlow Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px}
+a.card span{color:var(--soft);font-size:15px;display:block}
+a.card em{display:inline-block;margin-top:12px;color:var(--acc);font-style:normal;font-weight:600;font-size:14px}
+a.card .tag{display:inline-block;font:700 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.14em;color:var(--amb);text-transform:uppercase;margin-bottom:8px}
+.box{border:1.5px solid var(--amb);padding:16px 18px;margin:18px 0 22px;border-radius:4px}
+.box .rt{display:block;font:700 16px "Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--amb);margin-bottom:8px}
+.box p:last-child,.box ul:last-child{margin-bottom:0}
+.steps{list-style:none;padding:0;margin:0 0 18px}
+.steps li{border-top:1px solid var(--rule);padding:14px 0;margin:0}
+.steps li:last-child{border-bottom:1px solid var(--rule)}
+.steps .lb{display:block;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--amb);margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.chips button{font:600 14px Inter,sans-serif;background:transparent;color:var(--soft);border:1.5px solid var(--rule);border-radius:99px;padding:7px 14px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.pr{border:1px solid var(--rule);border-radius:10px;padding:18px;margin:0 0 16px;background:var(--bg2);min-width:0}
+.pr .cat{font:700 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.14em;color:var(--amb);text-transform:uppercase}
+.pr h3{margin:8px 0 6px;color:#fff;letter-spacing:.04em;font-size:22px}
+.pr .when{color:var(--soft);font-size:15px;margin:0 0 12px}
+.pr pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:14px;margin:0 0 10px;font:400 14.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#eaf6f8}
+.pr .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pr .copy{font:700 14px Inter,sans-serif;background:var(--acc);color:var(--bg);border:0;border-radius:6px;padding:9px 14px;cursor:pointer}
+.pr .warn{font-size:14px;color:var(--amb);margin:0;flex:1 1 14rem}
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:14px;margin:0 0 18px}
+.vs > div{border:1px solid var(--rule);border-radius:8px;padding:14px 16px;min-width:0}
+.vs .lb{font:700 15px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px;display:block}
+.vs .no .lb{color:var(--amb)} .vs .si .lb{color:var(--acc)}
+.vs p{font:400 15px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:0}
+.bib{font-size:13px;line-height:1.45;margin-bottom:8px;color:rgba(255,255,255,.9);overflow-wrap:anywhere}
+footer{border-top:1px solid var(--rule);margin-top:34px;padding:22px 0 40px;color:var(--soft);font-size:13px}
+footer a{color:var(--soft)}
+@media (max-width:520px){.top .brand{flex-basis:100%;margin-bottom:4px}}
+@media (max-width:420px){body{font-size:16px}.pr{padding:14px}}
+</style>
+</head><body>
+<div class="wrap">
+<nav class="top" aria-label="Sezioni"><a class="brand" href="/">CELLILAB</a><a href="/prompt/">Prompt</a><a href="/metodo/" aria-current="page">Metodo</a><a href="/guida-ai-telemedicina/">Guida</a><a href="/#progetti">Progetti</a></nav>
+
+<header class="hero">
+<div class="kick">Metodo</div>
+<h1>Usare l'IA con metodo</h1>
+<p class="lead">Un modo semplice per scrivere richieste chiare, le regole per usare l'intelligenza artificiale in sicurezza e come trasformare un buon prompt in un flusso di lavoro riusabile.</p>
+</header>
+
+<section id="sbar">
+<h2><span class="n">01</span> Il metodo SBAR applicato al prompt</h2>
+<p>Ogni infermiere conosce lo SBAR per il passaggio di consegne. La stessa logica funziona bene anche quando si chiede qualcosa a un modello di intelligenza artificiale. Una richiesta ben strutturata riduce le risposte generiche e gli errori.</p>
+<ol class="steps">
+<li><span class="lb">S · Situazione</span>Chi sei e cosa ti serve. Per esempio, sono un infermiere di sala operatoria e devo preparare una breve formazione per i neoassunti.</li>
+<li><span class="lb">B · Background</span>Il contesto che il modello non può conoscere. Il reparto, i destinatari, il livello di partenza, il documento su cui lavorare.</li>
+<li><span class="lb">A · Valutazione</span>I vincoli e i limiti. Cosa non deve fare, quali fonti usare, cosa segnalare come incerto, quali dati non sono presenti.</li>
+<li><span class="lb">R · Richiesta</span>Il prodotto finale. Formato, lunghezza, tono, destinatario. Una tabella, una lista di controllo, un testo per il paziente.</li>
+</ol>
+<div class="vs">
+<div class="no"><span class="lb">Prima</span><p>Fammi una formazione sulla prevenzione delle infezioni del sito chirurgico.</p></div>
+<div class="si"><span class="lb">Dopo</span><p>Sono un infermiere di sala operatoria ortopedica (S). Devo formare tre neoassunti con esperienza di reparto ma non di sala (B). Basati solo sulla procedura aziendale che incollo e segnala ciò che non è coperto (A). Prepara una scaletta di 30 minuti con 5 messaggi chiave e 3 domande di verifica (R).</p></div>
+</div>
+</section>
+
+<section id="regole">
+<h2><span class="n">02</span> Sei regole d'uso sicuro</h2>
+<ol class="steps">
+<li><span class="lb">1 · Nessun dato identificativo</span>Nome, data di nascita, numero di cartella, foto o dettagli che rendono riconoscibile una persona non vanno inseriti in strumenti che la tua azienda non ha autorizzato. Il trattamento dei dati sanitari segue il GDPR e le regole interne della struttura.</li>
+<li><span class="lb">2 · Verifica sempre</span>I modelli linguistici possono produrre informazioni false con tono sicuro e citare articoli inesistenti. Ogni dato clinico e ogni riferimento va controllato alla fonte.</li>
+<li><span class="lb">3 · La responsabilità resta tua</span>La Legge 132/2025 considera l'IA in sanità uno strumento di supporto e lascia la decisione al professionista. Quello che firmi o consegni al paziente è tuo, anche se lo ha scritto una macchina.</li>
+<li><span class="lb">4 · Prima le regole aziendali</span>Protocolli, procedure e linee guida adottate dalla struttura vengono prima di qualunque suggerimento dell'IA. Se c'è un conflitto, segnalalo, non risolverlo da solo.</li>
+<li><span class="lb">5 · Trasparenza</span>Quando prepari materiale per colleghi o pazienti con l'aiuto dell'IA, dichiaralo e indica chi lo ha controllato.</li>
+<li><span class="lb">6 · Competenza</span>Il Regolamento europeo sull'IA (AI Act) chiede a chi usa questi sistemi un livello adeguato di alfabetizzazione. Conoscere cosa sa fare l'IA e dove sbaglia fa parte della competenza professionale.</li>
+</ol>
+</section>
+
+<section id="bene-male">
+<h2><span class="n">03</span> Dove aiuta e dove no</h2>
+<div class="vs">
+<div class="si"><span class="lb">Aiuta</span><ul>
+<li>Riorganizzare testi e appunti</li>
+<li>Semplificare il linguaggio per i pazienti</li>
+<li>Preparare formazione, casi simulati e quiz</li>
+<li>Impostare una ricerca bibliografica</li>
+<li>Rivedere checklist e procedure</li></ul></div>
+<div class="no"><span class="lb">Non va usata per</span><ul>
+<li>Decidere diagnosi, terapie o priorità cliniche</li>
+<li>Sostituire valutazione e osservazione del paziente</li>
+<li>Produrre riferimenti bibliografici senza verifica</li>
+<li>Elaborare dati identificativi fuori dagli strumenti autorizzati</li>
+<li>Firmare documenti al posto tuo</li></ul></div>
+</div>
+</section>
+
+<section id="flussi">
+<h2><span class="n">04</span> Dal prompt al flusso di lavoro riusabile</h2>
+<p>Quando un prompt funziona e lo usi spesso, conviene trasformarlo in uno strumento stabile. Molti assistenti di IA permettono di salvare istruzioni e documenti di riferimento in progetti, assistenti personalizzati o «skill». Così non riparti ogni volta da zero e ottieni risultati più coerenti.</p>
+<ol class="steps">
+<li><span class="lb">1 · Scegli un compito ripetitivo</span>Per esempio l'educazione alla dimissione dopo un certo intervento, o la preparazione di un breve briefing preoperatorio.</li>
+<li><span class="lb">2 · Raccogli le fonti</span>La procedura aziendale, la linea guida di riferimento, il foglio informativo approvato. Solo documenti che puoi condividere con lo strumento che usi.</li>
+<li><span class="lb">3 · Trasforma le fonti in un file di riferimento</span>Chiedi al modello di estrarre regole, eccezioni e segnali di allarme in un documento strutturato, non un riassunto. Rileggilo e correggilo tu.</li>
+<li><span class="lb">4 · Fissa il formato di uscita</span>Sempre le stesse sezioni, nello stesso ordine. Per esempio profilo, cosa controllare, segnali di allarme, cosa dire al paziente.</li>
+<li><span class="lb">5 · Prova e rivedi</span>Testalo su casi inventati prima di usarlo davvero, e aggiornalo quando cambiano procedure o linee guida.</li>
+</ol>
+<div class="box"><span class="rt">Esempio</span>
+<p>Un assistente per l'educazione alla dimissione dopo artrodesi lombare, che parte sempre dal foglio informativo approvato dal reparto e produce un testo in linguaggio semplice con cosa fare, cosa evitare e quando chiamare. È lo stesso principio del <a href="/artrodesi-lombare/">progetto di accompagnamento a distanza</a> sviluppato nella tesi.</p></div>
+</section>
+
+<section id="fonti">
+<h2><span class="n">05</span> Riferimenti</h2>
+<p class="bib">Legge 23 settembre 2025, n. 132. Disposizioni e deleghe al Governo in materia di intelligenza artificiale. Gazzetta Ufficiale n. 223 del 25 settembre 2025.</p>
+<p class="bib">Regolamento (UE) 2024/1689 del Parlamento europeo e del Consiglio (AI Act).</p>
+<p class="bib">Regolamento (UE) 2016/679, Regolamento generale sulla protezione dei dati (GDPR).</p>
+<p class="bib">I contenuti di questa pagina hanno scopo formativo e non costituiscono consulenza legale.</p>
+</section>
+
+<footer>© 2026 Renato Celli. Tutti i diritti riservati. I contenuti hanno scopo formativo e non sostituiscono protocolli aziendali, linee guida e valutazione clinica.<br>
+<a href="https://www.linkedin.com/in/renato-celli-lab" rel="noopener">LinkedIn</a></footer>
+</div>
+
+</body></html>
