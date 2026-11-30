@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prompt per l&#x27;infermiere · CELLILAB</title>
+<meta name="description" content="Libreria di prompt per infermieri, pronti da copiare, per evidenze, educazione al paziente, documentazione, formazione e organizzazione.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0F2E42;--bg2:#143a52;--acc:#84e8d8;--amb:#f4b85a;--soft:#bcd5de;--rule:rgba(188,213,222,.32);--fg:#ffffff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%;overflow-wrap:break-word}
+.wrap{max-width:46rem;margin:0 auto;padding:0 max(18px,env(safe-area-inset-right)) 0 max(18px,env(safe-area-inset-left))}
+.top{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;padding:18px 0 0}
+.top a{color:var(--soft);font-size:14px;text-decoration:none;letter-spacing:.04em}
+.top a:hover,.top a[aria-current]{color:var(--acc)}
+.top .brand{font:700 20px/1 "Barlow Condensed",Inter,sans-serif;letter-spacing:.1em;color:#fff;margin-right:auto}
+header.hero{padding:30px 0 26px;border-bottom:1px solid var(--rule)}
+.kick{font:700 13px/1.3 "Barlow Condensed",Inter,sans-serif;letter-spacing:.14em;color:var(--acc);text-transform:uppercase}
+h1{font:700 clamp(40px,10vw,60px)/1 "Barlow Condensed",Inter,sans-serif;text-transform:uppercase;margin:14px 0 14px;letter-spacing:.02em;text-wrap:balance}
+.lead{color:var(--soft);font-size:18px;margin:0 0 6px;max-width:38rem}
+section{padding:30px 0 8px;border-top:1px solid var(--rule)}
+header.hero+section{border-top:0}
+h2{font:700 clamp(28px,6.5vw,36px)/1.08 "Barlow Condensed",Inter,sans-serif;text-transform:uppercase;margin:6px 0 16px;letter-spacing:.01em;text-wrap:balance}
+h2 .n{color:var(--amb)}
+h3{font:700 19px/1.25 "Barlow Condensed",Inter,sans-serif;color:var(--acc);letter-spacing:.08em;text-transform:uppercase;margin:22px 0 8px}
+p{margin:0 0 14px} b{font-weight:600}
+ul,ol{padding-left:1.2em;margin:0 0 16px} li{margin:0 0 8px}
+a{color:var(--acc)}
+.cards.c2{grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:14px;margin:0 0 18px}
+a.card{display:block;text-decoration:none;color:var(--fg);border:1px solid var(--rule);border-radius:10px;padding:20px 18px;transition:border-color .2s;min-width:0}
+a.card:hover{border-color:var(--acc)}
+a.card b{display:block;font:700 23px/1.1 "Barlow Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase;margin-bottom:6px}
+a.card span{color:var(--soft);font-size:15px;display:block}
+a.card em{display:inline-block;margin-top:12px;color:var(--acc);font-style:normal;font-weight:600;font-size:14px}
+a.card .tag{display:inline-block;font:700 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.14em;color:var(--amb);text-transform:uppercase;margin-bottom:8px}
+.box{border:1.5px solid var(--amb);padding:16px 18px;margin:18px 0 22px;border-radius:4px}
+.box .rt{display:block;font:700 16px "Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--amb);margin-bottom:8px}
+.box p:last-child,.box ul:last-child{margin-bottom:0}
+.steps{list-style:none;padding:0;margin:0 0 18px}
+.steps li{border-top:1px solid var(--rule);padding:14px 0;margin:0}
+.steps li:last-child{border-bottom:1px solid var(--rule)}
+.steps .lb{display:block;font:700 17px "Barlow Condensed",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--amb);margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.chips button{font:600 14px Inter,sans-serif;background:transparent;color:var(--soft);border:1.5px solid var(--rule);border-radius:99px;padding:7px 14px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.pr{border:1px solid var(--rule);border-radius:10px;padding:18px;margin:0 0 16px;background:var(--bg2);min-width:0}
+.pr .cat{font:700 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.14em;color:var(--amb);text-transform:uppercase}
+.pr h3{margin:8px 0 6px;color:#fff;letter-spacing:.04em;font-size:22px}
+.pr .when{color:var(--soft);font-size:15px;margin:0 0 12px}
+.pr pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:14px;margin:0 0 10px;font:400 14.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#eaf6f8}
+.pr .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pr .copy{font:700 14px Inter,sans-serif;background:var(--acc);color:var(--bg);border:0;border-radius:6px;padding:9px 14px;cursor:pointer}
+.pr .warn{font-size:14px;color:var(--amb);margin:0;flex:1 1 14rem}
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:14px;margin:0 0 18px}
+.vs > div{border:1px solid var(--rule);border-radius:8px;padding:14px 16px;min-width:0}
+.vs .lb{font:700 15px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px;display:block}
+.vs .no .lb{color:var(--amb)} .vs .si .lb{color:var(--acc)}
+.vs p{font:400 15px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:0}
+.bib{font-size:13px;line-height:1.45;margin-bottom:8px;color:rgba(255,255,255,.9);overflow-wrap:anywhere}
+footer{border-top:1px solid var(--rule);margin-top:34px;padding:22px 0 40px;color:var(--soft);font-size:13px}
+footer a{color:var(--soft)}
+@media (max-width:520px){.top .brand{flex-basis:100%;margin-bottom:4px}}
+@media (max-width:420px){body{font-size:16px}.pr{padding:14px}}
+</style>
+</head><body>
+<div class="wrap">
+<nav class="top" aria-label="Sezioni"><a class="brand" href="/">CELLILAB</a><a href="/prompt/" aria-current="page">Prompt</a><a href="/metodo/">Metodo</a><a href="/guida-ai-telemedicina/">Guida</a><a href="/#progetti">Progetti</a></nav>
+
+<header class="hero">
+<div class="kick">Libreria · 14 prompt</div>
+<h1>Prompt per l'infermiere</h1>
+<p class="lead">Prompt pronti da copiare e adattare, pensati per il lavoro infermieristico. Sostituisci le parti tra parentesi quadre con il tuo contesto.</p>
+</header>
+<section>
+<div class="box"><span class="rt">Prima di usarli</span>
+<ul>
+<li>Non inserire mai dati che permettono di identificare un paziente in strumenti non autorizzati dalla tua azienda.</li>
+<li>Controlla ogni risultato. I modelli possono sbagliare con sicurezza e inventare riferimenti che non esistono.</li>
+<li>La valutazione e la decisione restano tue. Questi prompt aiutano a lavorare meglio, non sostituiscono protocolli e giudizio clinico.</li>
+</ul>
+<p><a href="/metodo/">Come scrivere un prompt e regole d'uso sicuro →</a></p></div>
+<div class="chips" role="group" aria-label="Filtra per tema"><button type="button" data-f="tutti" aria-pressed="true">Tutti</button><button type="button" data-f="evidenze" aria-pressed="false">Evidenze</button><button type="button" data-f="ricerca" aria-pressed="false">Ricerca</button><button type="button" data-f="paziente" aria-pressed="false">Educazione al paziente</button><button type="button" data-f="documentazione" aria-pressed="false">Documentazione</button><button type="button" data-f="formazione" aria-pressed="false">Formazione</button><button type="button" data-f="organizzazione" aria-pressed="false">Organizzazione</button></div>
+<article class="pr" data-cat="evidenze">
+<div class="cat">Evidenze</div>
+<h3>Rendi operativa una linea guida</h3>
+<p class="when">Quando hai una linea guida o una procedura lunga e ti serve capire cosa cambia nella pratica di reparto.</p>
+<pre id="p0">Sei un infermiere esperto in pratica basata sulle evidenze.
+Leggi il documento che incollo sotto ([titolo, ente, anno]).
+Estrai solo le raccomandazioni che riguardano l'assistenza infermieristica in [contesto, es. sala operatoria ortopedica].
+Per ognuna indica il livello di evidenza o la forza della raccomandazione, se il documento lo riporta, e cosa significa in pratica per il turno.
+Separa ciò che il documento dice da ciò che è una tua interpretazione.
+Non aggiungere raccomandazioni che non sono nel testo.
+
+[incolla qui il testo]</pre>
+<div class="row"><button class="copy" type="button" data-t="p0">Copia il prompt</button><p class="warn">Confronta sempre l'output con il documento originale.</p></div>
+</article><article class="pr" data-cat="evidenze">
+<div class="cat">Evidenze</div>
+<h3>Leggi un articolo con occhio critico</h3>
+<p class="when">Quando un articolo sembra interessante e vuoi capire se i risultati valgono anche per i tuoi pazienti.</p>
+<pre id="p1">Aiutami a valutare criticamente l'articolo che incollo sotto.
+Descrivi in breve la domanda di ricerca in formato PICO, il disegno dello studio, il campione e gli esiti principali.
+Elenca i limiti metodologici più importanti e i possibili bias.
+Valuta se i risultati sono applicabili a [tipo di pazienti e contesto] e cosa servirebbe per introdurli nella pratica.
+Se un'informazione non è presente nel testo, scrivi "non riportato" invece di dedurla.
+
+[incolla qui abstract o testo completo]</pre>
+<div class="row"><button class="copy" type="button" data-t="p1">Copia il prompt</button><p class="warn">L'IA può fraintendere tabelle e statistiche. Ricontrolla i numeri.</p></div>
+</article><article class="pr" data-cat="evidenze">
+<div class="cat">Evidenze</div>
+<h3>Confronta una raccomandazione con la tua procedura</h3>
+<p class="when">Quando devi aggiornare una procedura aziendale o di reparto alla luce di nuove indicazioni.</p>
+<pre id="p2">Confronta i due testi che incollo sotto.
+Il primo è la nostra procedura attuale, il secondo è [linea guida o documento di riferimento].
+Prepara una tabella con tre colonne, il punto della procedura, cosa dice il documento di riferimento e se c'è accordo, differenza o un tema non trattato.
+Alla fine elenca le modifiche che proporresti, in ordine di priorità per la sicurezza del paziente.
+
+PROCEDURA ATTUALE
+[incolla]
+
+DOCUMENTO DI RIFERIMENTO
+[incolla]</pre>
+<div class="row"><button class="copy" type="button" data-t="p2">Copia il prompt</button><p class="warn">Le modifiche vanno sempre discusse e approvate secondo le regole aziendali.</p></div>
+</article><article class="pr" data-cat="ricerca">
+<div class="cat">Ricerca</div>
+<h3>Dalla domanda clinica alla stringa di ricerca</h3>
+<p class="when">Quando hai un dubbio nato in reparto e vuoi cercare la letteratura su PubMed o CINAHL.</p>
+<pre id="p3">Ho questa domanda nata dalla pratica clinica. [descrivi il dubbio in due o tre frasi]
+Trasformala in una domanda PICO.
+Per ogni elemento proponi i termini MeSH e le parole chiave libere, in inglese.
+Costruisci una stringa di ricerca per PubMed con gli operatori AND e OR e suggerisci filtri utili (anni, tipo di studio, lingua).
+Non elencare articoli, mi serve solo la strategia di ricerca.</pre>
+<div class="row"><button class="copy" type="button" data-t="p3">Copia il prompt</button><p class="warn">Lancia tu la ricerca nella banca dati. Non chiedere all'IA un elenco di articoli, perché può inventarli.</p></div>
+</article><article class="pr" data-cat="ricerca">
+<div class="cat">Ricerca</div>
+<h3>Mappa un argomento prima di approfondirlo</h3>
+<p class="when">Quando devi preparare una tesi, un poster o una formazione e vuoi orientarti su un tema nuovo.</p>
+<pre id="p4">Devo approfondire il tema [argomento] per [scopo, es. una formazione a colleghi].
+Fammi una mappa del campo, con i concetti chiave, le domande ancora aperte, le scale o gli strumenti di valutazione usati e le parole chiave per la ricerca.
+Indica quali tipi di fonti dovrei cercare (linee guida, revisioni sistematiche, studi primari) e quali società scientifiche se ne occupano.
+Non citare articoli specifici. Se nomini un documento o un ente, segnalalo come "da verificare".</pre>
+<div class="row"><button class="copy" type="button" data-t="p4">Copia il prompt</button><p class="warn">Usala solo come punto di partenza. Ogni riferimento va verificato alla fonte.</p></div>
+</article><article class="pr" data-cat="paziente">
+<div class="cat">Educazione al paziente</div>
+<h3>Istruzioni di dimissione in linguaggio semplice</h3>
+<p class="when">Quando un foglio informativo è corretto ma difficile da capire per il paziente o per chi lo assiste.</p>
+<pre id="p5">Riscrivi il testo sotto per un paziente adulto senza formazione sanitaria, dopo [tipo di intervento].
+Usa frasi brevi, parole di uso comune e la seconda persona.
+Organizza il testo in tre parti, cosa fare nei primi giorni, cosa evitare e quando chiamare subito il reparto o il 112.
+Non aggiungere indicazioni cliniche che non sono nel testo originale e non togliere nessun segnale di allarme.
+
+[incolla il testo originale, senza dati del paziente]</pre>
+<div class="row"><button class="copy" type="button" data-t="p5">Copia il prompt</button><p class="warn">Fai rileggere il testo finale al medico o al coordinatore prima di consegnarlo.</p></div>
+</article><article class="pr" data-cat="paziente">
+<div class="cat">Educazione al paziente</div>
+<h3>Domande per verificare cosa ha capito il paziente</h3>
+<p class="when">Quando vuoi usare il metodo teach-back alla dimissione o durante l'educazione terapeutica.</p>
+<pre id="p6">Sulla base delle istruzioni che incollo sotto, prepara 6 domande aperte con il metodo teach-back, cioè chiedere al paziente di spiegare con parole sue.
+Per ogni domanda indica la risposta attesa e l'errore di comprensione più probabile da correggere.
+Usa un linguaggio semplice e rispettoso, mai da esame.
+
+[incolla le istruzioni]</pre>
+<div class="row"><button class="copy" type="button" data-t="p6">Copia il prompt</button><p class="warn">Le domande aiutano il colloquio, non lo sostituiscono.</p></div>
+</article><article class="pr" data-cat="paziente">
+<div class="cat">Educazione al paziente</div>
+<h3>Traduzione di materiale informativo con controllo</h3>
+<p class="when">Quando serve una prima versione in un'altra lingua di un foglio informativo già approvato.</p>
+<pre id="p7">Traduci in [lingua] il testo sotto, mantenendo un linguaggio semplice.
+Poi ritraduci in italiano solo le frasi che contengono indicazioni su farmaci, dosaggi, segni di allarme e contatti, così posso controllare che il significato non sia cambiato.
+Segnala le parole che potrebbero essere ambigue nella lingua di arrivo.
+
+[incolla il testo approvato]</pre>
+<div class="row"><button class="copy" type="button" data-t="p7">Copia il prompt</button><p class="warn">Per i contenuti clinici fai sempre validare la traduzione da un mediatore o da un traduttore qualificato.</p></div>
+</article><article class="pr" data-cat="documentazione">
+<div class="cat">Documentazione</div>
+<h3>Da appunti sparsi a consegna SBAR</h3>
+<p class="when">Quando hai appunti disordinati e vuoi una struttura chiara per il passaggio di consegne.</p>
+<pre id="p8">Riorganizza gli appunti sotto in formato SBAR (Situazione, Background, Valutazione, Raccomandazione).
+Non aggiungere informazioni, non interpretare i dati e non proporre diagnosi.
+Se manca un elemento importante per la consegna, segnalalo come "da completare".
+
+[incolla appunti anonimi, senza nome, data di nascita, numero di cartella o altri dati identificativi]</pre>
+<div class="row"><button class="copy" type="button" data-t="p8">Copia il prompt</button><p class="warn">Mai inserire dati identificativi in strumenti non autorizzati dall'azienda. La consegna finale la scrivi e la firmi tu.</p></div>
+</article><article class="pr" data-cat="documentazione">
+<div class="cat">Documentazione</div>
+<h3>Controlla una checklist o una procedura</h3>
+<p class="when">Quando stai scrivendo o revisionando una checklist e vuoi trovare passaggi mancanti o ambigui.</p>
+<pre id="p9">Analizza la checklist sotto, usata in [contesto, es. preparazione della sala per chirurgia vertebrale].
+Individua i passaggi ambigui, quelli che potrebbero essere interpretati in modo diverso da due operatori e quelli che sembrano mancare rispetto alla sequenza logica dell'attività.
+Per ogni osservazione indica il motivo e una formulazione alternativa più chiara.
+Non modificare i contenuti clinici, lavora solo su chiarezza, ordine e completezza.
+
+[incolla la checklist]</pre>
+<div class="row"><button class="copy" type="button" data-t="p9">Copia il prompt</button><p class="warn">Le osservazioni sono spunti da discutere con l'équipe, non correzioni automatiche.</p></div>
+</article><article class="pr" data-cat="formazione">
+<div class="cat">Formazione</div>
+<h3>Crea un caso clinico simulato</h3>
+<p class="when">Quando prepari una formazione per colleghi, studenti o neoassunti.</p>
+<pre id="p10">Crea un caso clinico simulato per la formazione di [destinatari] su [tema].
+Il caso deve essere realistico ma inventato, senza riferimenti a persone reali.
+Dividilo in tre momenti con nuove informazioni a ogni passaggio, e per ogni momento proponi due domande di ragionamento clinico con la risposta commentata.
+Alla fine indica gli obiettivi formativi coperti e i riferimenti che il formatore deve verificare.</pre>
+<div class="row"><button class="copy" type="button" data-t="p10">Copia il prompt</button><p class="warn">Controlla che il caso sia coerente con le procedure in uso nella tua struttura.</p></div>
+</article><article class="pr" data-cat="formazione">
+<div class="cat">Formazione</div>
+<h3>Quiz per l'inserimento dei neoassunti</h3>
+<p class="when">Quando vuoi verificare in modo leggero che una procedura sia stata compresa.</p>
+<pre id="p11">Sulla base della procedura che incollo sotto, prepara 8 domande a risposta multipla con 4 opzioni ciascuna.
+Le opzioni sbagliate devono essere plausibili, cioè errori che un neoassunto potrebbe davvero fare.
+Per ogni domanda indica la risposta corretta e una spiegazione di una riga che rimanda al punto della procedura.
+
+[incolla la procedura]</pre>
+<div class="row"><button class="copy" type="button" data-t="p11">Copia il prompt</button><p class="warn">Il quiz misura il ricordo, non la competenza. Affiancalo sempre all'osservazione sul campo.</p></div>
+</article><article class="pr" data-cat="organizzazione">
+<div class="cat">Organizzazione</div>
+<h3>Analizza un evento senza cercare un colpevole</h3>
+<p class="when">Quando vuoi capire le cause di un evento avverso o di un quasi evento in modo costruttivo.</p>
+<pre id="p12">Ti descrivo un quasi evento accaduto in [contesto], in forma anonima. [descrizione dei fatti]
+Aiutami ad analizzarlo con il metodo dei 5 perché e con un diagramma causa effetto, considerando persone, procedure, attrezzature, ambiente e organizzazione.
+Usa un approccio non colpevolizzante, centrato sul sistema.
+Proponi azioni di miglioramento concrete, distinguendo quelle realizzabili subito da quelle che richiedono decisioni dell'organizzazione.</pre>
+<div class="row"><button class="copy" type="button" data-t="p12">Copia il prompt</button><p class="warn">Non sostituisce la segnalazione nel sistema aziendale di gestione del rischio.</p></div>
+</article><article class="pr" data-cat="organizzazione">
+<div class="cat">Organizzazione</div>
+<h3>Dalla riunione al verbale con le azioni</h3>
+<p class="when">Quando esci da un briefing o da una riunione di reparto con molti appunti e poche decisioni chiare.</p>
+<pre id="p13">Trasforma gli appunti sotto in un verbale sintetico.
+Prepara tre parti, decisioni prese, azioni da fare con responsabile e scadenza se indicati, e punti rimasti aperti.
+Se un'azione non ha un responsabile o una scadenza, segnalalo.
+Non inventare decisioni che non risultano dagli appunti.
+
+[incolla gli appunti]</pre>
+<div class="row"><button class="copy" type="button" data-t="p13">Copia il prompt</button><p class="warn">Fai circolare il verbale per conferma prima di considerarlo definitivo.</p></div>
+</article>
+</section>
+
+<footer>© 2026 Renato Celli. Tutti i diritti riservati. I contenuti hanno scopo formativo e non sostituiscono protocolli aziendali, linee guida e valutazione clinica.<br>
+<a href="https://www.linkedin.com/in/renato-celli-lab" rel="noopener">LinkedIn</a></footer>
+</div>
+<script>
+(function(){
+var chips=document.querySelectorAll('.chips button'),cards=document.querySelectorAll('.pr');
+chips.forEach(function(b){b.addEventListener('click',function(){
+var f=b.getAttribute('data-f');
+chips.forEach(function(c){c.setAttribute('aria-pressed',c===b?'true':'false')});
+cards.forEach(function(a){a.hidden=!(f==='tutti'||a.getAttribute('data-cat')===f)});
+});});
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){
+var el=document.getElementById(b.getAttribute('data-t')),t=el.textContent;
+function ok(){var o=b.textContent;b.textContent='Copiato';setTimeout(function(){b.textContent=o},1600)}
+function sel(){var r=document.createRange();r.selectNodeContents(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');ok()}catch(e){}}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,sel)}else{sel()}
+});});
+})();
+</script>
+</body></html>
